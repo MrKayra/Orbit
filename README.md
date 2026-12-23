@@ -1,20 +1,45 @@
 # Orbit
-A custom mod menu made for Among Us to seek control over your lobby as a host.
-### Compatible with:
-- SteamPC
-- EpicGamesPC
-- PC
-# Features
+
+A custom Among Us mod menu for lobby management, player information, accessibility and interface customization.
+
+## Compatibility
+
+- Steam PC
+- Epic Games PC
+- Windows PC
+
+## Menu
+
+### Navigation
+
+- Feature Search
+- Interactive Search Results
+- Feature Location Highlight
+- Sidebar Editor
+- Reorder Tabs
+- Show or Hide Tabs
+- Icons Only
+- Reset Sidebar
+
+### Updates and Controls
+
+- Update
+- Check for Updates
+- Automatic Updates on Launch
+- Release Notes
+- Pause Features
+- Reset Features
+
 ## Display
 
-### Camera
+### Camera Controls
 
 - Follow Camera
 - Free Camera
 - Picture-in-Picture
 - Return Camera
 
-### Camera & Vision
+### Camera and Lighting
 
 - Camera Zoom
 - Dim Map
@@ -27,20 +52,31 @@ A custom mod menu made for Among Us to seek control over your lobby as a host.
 
 - Camera Users
 - Hide Other Ghosts
+- Highlight Protected Players
 - Judge Highlight
 - Noisemaker Highlight
 - Show Crew Vision
 - Show Ghosts
 - Show Impostor Vision
-- Show Meeting Roles
 - Show My Vision Range
 - Show Player Levels
-- Show Player Roles
+- Show Player Roles, including meetings
 - Show Vent Occupants
 
-## Map
+### Highlight Appearance
 
-### Map Display
+- Bracket Opacity
+- Bracket Thickness
+- Icon Size
+- Pulsing Highlight
+
+## Information
+
+### Match Settings
+
+- View Match Settings
+
+### Map Markers
 
 - Include Dead Players
 - Open Sabotage Map
@@ -52,15 +88,16 @@ A custom mod menu made for Among Us to seek control over your lobby as a host.
 
 - Map Role Filter
 
-## Information
+### Voting and Visibility
 
-### Alerts
+- Show Ghost Chat
+- Show Guardian Shields
+- Show Hidden Phantoms
+- Show Judge Votes with colored ballots and glowing hammer markers
+- Show Live Votes
+- Show Vote Colors
 
-- Kill Alerts
-- Notification History
-- Vote-Kick Alerts
-
-### Chat
+### Chat Tools
 
 - Allow Chat Pasting
 - Chat History
@@ -72,32 +109,30 @@ A custom mod menu made for Among Us to seek control over your lobby as a host.
 - Extended Chat Characters
 - Faster Chat
 
-### General
+### Notifications
 
-- Whisper Mode
-
-### Lobby Settings
-
-- Match Settings
-
-### Meeting Information
-
-- Judge Vote Markers
-- Reveal Invisible Phantoms
-- Reveal Vote Colors
-- Show Ghost Chat
-- Show Guardian Shields
-- Show Live Votes
+- Kill Alerts
+- Notification History
+- Vote-Kick Alerts
 
 ## Players
 
-### Moderation
+### Whisper
+
+- Whisper Mode
+- Recipient Selection
+
+### Lobby Moderation
 
 - Cheat Alerts
+- Recent Observations
+- Test Alert
+- Forced Kick Protection, enabled by default
 - Kick Below Level
+- Minimum Level
 - Kick Early Emergency Calls
 
-### Player List & Voting
+### Players and Voting
 
 - Collapse Player List
 - Freeze Movement
@@ -108,15 +143,13 @@ A custom mod menu made for Among Us to seek control over your lobby as a host.
 - Player List
 - Player Movement
 - Player Speed
-- Remote Noclip — unavailable
 - Restore Speed
 - Vote Protection
 
-### Roles & Players
+### Role Setup
 
 - Allow Extra Impostors
 - Assign Player Roles
-- Role Setup
 - Set Ghost Role
 - Set Starting Role
 
@@ -132,7 +165,7 @@ A custom mod menu made for Among Us to seek control over your lobby as a host.
 
 ## Ship
 
-### Round Controls
+### Lobby Settings
 
 - Auto-Select Color
 - Force Round End
@@ -140,20 +173,20 @@ A custom mod menu made for Among Us to seek control over your lobby as a host.
 - Prevent Game End
 - Round Start Shield
 
-### Sabotage Rules
+### Sabotage Settings
 
 - Allow Multiple Sabotages
 - No Sabotage Cooldown
 
-### Ship Actions
+### Vents and Meetings
 
 - Complete All Tasks
+- Disable Meeting Screen
 - Eject Vent Occupants
 - Emergency Sabotage Repair
 - Instant Door Opening
-- Move During Meetings
 - Unlimited Emergency Meetings
-- Use Vents With Any Role
+- Use Vents
 
 ### Ship Controls
 
@@ -162,7 +195,7 @@ A custom mod menu made for Among Us to seek control over your lobby as a host.
 - Disable Vents
 - Keep Doors Closed
 
-### Tasks & Repairs
+### Automation
 
 - Auto-Complete Tasks
 - Auto-Repair Sabotage
@@ -171,44 +204,67 @@ A custom mod menu made for Among Us to seek control over your lobby as a host.
 
 ## Abilities
 
-### Combat
+### Kill Targeting
 
-- Expanded Kill Targets
 - Kill Range
+- No Kill Restrictions
 
 ### Movement
 
 - Movement Speed
 - No Ladder Cooldown
 - No Zipline Cooldown
-- Walk Through Walls
+- Noclip Walls
 
-### Role Abilities & Rules
+### Personal Abilities
 
 - Abilities During Comms
-- Death Protection
-- Kill While Invisible
+- Immortality
+- Kill During Phantom, host only
 - Kill Yourself
 - No Ghost Ability Cooldowns
 - No Kill Cooldown
+- No Shapeshift Animations
 - Skip Death Animation
-- Skip Shapeshift Animations
 - Unlimited Phantom Duration
 
-### Role Settings
+### Role Abilities
 
+- Angel Protection Filter
 - Fast Viper Dissolve
-- Guardian Crew Filter
 - Invisibility
+- No Phantom Animations
 - No Phantom Cooldown
 - Reduced Shapeshifter Cooldown
 - Show the Seeker
-- Skip Phantom Animations
 - Unlimited Shapeshift Duration
+
+## Host-Only
+
+### Manual Moderation
+
+- Host Action
+  - Kick Only
+  - Ban from Lobby
+- Kick All Players
+- Kick All Impostors
+- Cancel Pending Confirmation
+
+### Lobby Protection
+
+- Anti-Bot CAPTCHA
+- Kick Below Level
+- Kick Early Emergency Calls
+
+### Host Controls
+
+- Lobby Controls
+- Player Movement Controls
+- Host-Only Feature Toggles
 
 ## Settings
 
-### Account & Identity
+### Cosmetics and Profile
 
 - Device Spoofer
 - Displayed Player Level
@@ -218,45 +274,38 @@ A custom mod menu made for Among Us to seek control over your lobby as a host.
 ### Appearance
 
 - Accent Color
+- Custom Color Picker
+- Interface Theme
 - Menu Scale
 - Menu Transparency
 
-### General
-
-- Clear Local Penalties
-
 ### Keyboard Shortcuts
 
-- Meeting View Shortcut
-- Pause Features
-- Self-Kill Shortcut
 - Toggle Menu
-- Vent Ejection Shortcut
+- Pause Features
+- Eject Vent Occupants
+- Kill Yourself
+- Toggle Meeting View
+- Invisibility
+- Free Camera
+- Follow Camera
+- Return Camera
+- Picture-in-Picture
+- Enter/Exit Vent
+- Toggle Whisper Mode
+- Clear a Keybind with Escape
 
 ### Performance
 
+- Clear Local Penalties
 - Custom Frame Rate
 - Detailed Disconnect Messages
 
 ### Profiles
 
-- Profiles
+- Save and Load Profiles
 
-## Host-Only
-
-### General
-
-- Anti-Bot CAPTCHA
-
-### Anti-Crash Protections
-
-- Validate Task Completions
-- Validate Meeting Requests
-- Startup Task-Win Guard
-- AntiCrash Diagnostics
 ## Favorites
 
-### General
-
-- Favorites
-
+- Pin and Unpin Features
+- Interact with Favorite Controls
