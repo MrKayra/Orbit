@@ -1,20 +1,37 @@
-# Orbit
+![Orbit | Among Us mod for Windows](assets/orbit.svg)
 
-A custom Among Us mod menu for lobby management, player information, accessibility and interface customization.
+[![Latest version](https://img.shields.io/github/v/release/MrKayra/Orbit?color=38bdf8)](https://github.com/MrKayra/Orbit/releases/latest)
+[![Release downloads](https://img.shields.io/github/downloads/MrKayra/Orbit/total)](https://github.com/MrKayra/Orbit/releases)
 
-- Orbit is an independent, unofficial project and is not affiliated with or endorsed by Innersloth. Use it responsibly in private environments with consenting participants. Compatibility may change following Among Us updates.
+**[Download Orbit](https://github.com/MrKayra/Orbit/releases/latest)** | [FAQ](FAQ.md) | [Changes](releases/3.47.40/Changes-3.47.40.md) | [Get help](FAQ.md#removal-and-support)
 
-### Compatibility
+Orbit is a Windows mod for Among Us with a customizable menu, camera controls, lobby tools, accessibility settings and saved profiles.
 
-- Steam PC
-- Epic Games PC
-- Windows PC
+## Start here
 
-## Need Help?
+1. Close Among Us. Under **Assets**, download the ZIP ending in `-Automatic-Installer.zip` and extract it.
+2. Run **Setup.cmd** and pick your game by store and folder. Choose **Browse** if your copy is missing.
+3. Choose **Install** or **Update**, review the path and confirm with **Y**.
+4. Open the **Among Us - Orbit** shortcut labeled with your store. Press **F1** at the main menu.
 
-Check out the [Frequently Asked Questions](FAQ.md) for installation instructions, troubleshooting, and common questions.
+> **Upgrading to 3.47.40?** Use **Update Now** in Orbit, then restart the game. The plugin refreshes the launcher and store-specific shortcuts automatically. Update each game copy separately.
 
-## Menu
+## Compatibility
+
+| Game copy | How to launch |
+| --- | --- |
+| Steam on Windows | Use the Steam-labeled shortcut. |
+| Epic Games on Windows | Use the Epic shortcut. If launch records are missing, choose direct launch or open your Epic library after saving the mode. |
+| Other Windows folders | Select `Among Us.exe` manually. Store services and game API compatibility can vary. |
+
+Setup selects x86 or x64 from the executable. Live gameplay and Epic sign-in remain unverified. Game updates can affect compatibility.
+
+## Feature guide
+
+Expand a section to see the controls. Some options require a particular role, game mode or host permissions.
+
+<details>
+<summary><strong>Menu</strong></summary>
 
 ### Navigation
 
@@ -36,7 +53,10 @@ Check out the [Frequently Asked Questions](FAQ.md) for installation instructions
 - Pause Features
 - Reset Features
 
-## Display
+</details>
+
+<details>
+<summary><strong>Display</strong></summary>
 
 ### Camera Controls
 
@@ -76,7 +96,10 @@ Check out the [Frequently Asked Questions](FAQ.md) for installation instructions
 - Icon Size
 - Pulsing Highlight
 
-## Information
+</details>
+
+<details>
+<summary><strong>Information</strong></summary>
 
 ### Match Settings
 
@@ -121,7 +144,10 @@ Check out the [Frequently Asked Questions](FAQ.md) for installation instructions
 - Notification History
 - Vote-Kick Alerts
 
-## Players
+</details>
+
+<details>
+<summary><strong>Players</strong></summary>
 
 ### Whisper
 
@@ -159,7 +185,10 @@ Check out the [Frequently Asked Questions](FAQ.md) for installation instructions
 - Set Ghost Role
 - Set Starting Role
 
-## Visual Effects
+</details>
+
+<details>
+<summary><strong>Visual Effects</strong></summary>
 
 ### Visual Tasks
 
@@ -169,7 +198,10 @@ Check out the [Frequently Asked Questions](FAQ.md) for installation instructions
 - Medbay Scan
 - Shield Effect
 
-## Ship
+</details>
+
+<details>
+<summary><strong>Ship</strong></summary>
 
 ### Lobby Settings
 
@@ -208,7 +240,10 @@ Check out the [Frequently Asked Questions](FAQ.md) for installation instructions
 - Repair Delay
 - Task Delay
 
-## Abilities
+</details>
+
+<details>
+<summary><strong>Abilities</strong></summary>
 
 ### Kill Targeting
 
@@ -245,7 +280,10 @@ Check out the [Frequently Asked Questions](FAQ.md) for installation instructions
 - Show the Seeker
 - Unlimited Shapeshift Duration
 
-## Host-Only
+</details>
+
+<details>
+<summary><strong>Host-Only</strong></summary>
 
 ### Manual Moderation
 
@@ -268,7 +306,10 @@ Check out the [Frequently Asked Questions](FAQ.md) for installation instructions
 - Player Movement Controls
 - Host-Only Feature Toggles
 
-## Settings
+</details>
+
+<details>
+<summary><strong>Settings</strong></summary>
 
 ### Cosmetics and Profile
 
@@ -311,7 +352,44 @@ Check out the [Frequently Asked Questions](FAQ.md) for installation instructions
 
 - Save and Load Profiles
 
-## Favorites
+</details>
+
+<details>
+<summary><strong>Favorites</strong></summary>
 
 - Pin and Unpin Features
 - Interact with Favorite Controls
+
+</details>
+
+## Project
+
+<details>
+<summary>Build, test and package Orbit</summary>
+
+
+Use Windows, the .NET 8 SDK and a local Among Us installation with BepInEx IL2CPP. Launch once to generate interop assemblies. From the repository root, replace the example game folder below.
+
+```powershell
+dotnet build source/OrbitMenu.csproj -c Release -p:GamePath="D:\Games\Among Us"
+dotnet run --project tests/alerts -c Release
+dotnet run --project tests/updater -c Release -- "D:\Previous\OrbitMenu.dll" "D:\Releases\Orbit-3.47.40-Automatic-Installer.zip"
+```
+
+The updater tests use temporary files and simulated release responses. The installer scripts live under `installer/`. They require the packaged loader payloads and generated Package.json.
+
+### Package the installer
+
+Compile Orbit first. Extract the published 3.47.40 automatic installer to a separate, clean folder for the matching x86 and x64 BepInEx payloads. From the repository root run Python 3 with the extracted folder as an argument.
+
+```bat
+python package.py "D:\OrbitPayload"
+```
+
+The script reads the payload's Package.json template, replaces both plugins and rebuilds file hashes. Use only a trusted matching release as input. Check the resulting dist ZIP on disposable installations. Publish it with the exact filename and matching v3.47.40 tag.
+
+</details>
+
+[Credits](docs/THIRD-PARTY.md) | [License](LICENSE)
+
+Orbit is an unofficial project unaffiliated with Innersloth. Use it in private sessions with consenting players.

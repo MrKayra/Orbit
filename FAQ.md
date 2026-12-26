@@ -1,6 +1,6 @@
 # Orbit FAQ
 
-Orbit is a BepInEx mod for Among Us on Windows. This FAQ covers the revised **3.47.39** installer and updater.
+Orbit is a BepInEx mod for Among Us on Windows. This FAQ covers the revised **3.47.40** installer and updater.
 
 [Download Orbit](https://github.com/MrKayra/Orbit/releases/latest) · [Choose Steam or Epic](#how-do-i-choose-steam-or-epic) · [Fix update errors](#why-did-my-update-stop) · [Report a problem](https://github.com/MrKayra/Orbit/issues)
 
@@ -8,42 +8,31 @@ Orbit is a BepInEx mod for Among Us on Windows. This FAQ covers the revised **3.
 
 ### Which ZIP should I download?
 
-Choose the asset ending in `-Automatic-Installer.zip` under **Assets** on the [latest release](https://github.com/MrKayra/Orbit/releases/latest). It includes BepInEx and selects the x86 or x64 files automatically. The source archives are there aswell.
+Choose the asset ending in `-Automatic-Installer.zip` under **Assets** on the [latest release](https://github.com/MrKayra/Orbit/releases/latest). It includes BepInEx and selects the x86 or x64 files automatically. The source archives are for developers.
 
 ### How do I install Orbit?
 
-1. Close Among Us.
-2. Right-click the installer ZIP and choose **Extract All**. Keep the extracted folder for repairs and removal.
-3. If you have both Steam and Epic installed, [choose your copy first](#how-do-i-choose-steam-or-epic). Otherwise, open the extracted folder and double-click `Setup.cmd`.
-4. Check the **Game folder** shown in the installer. Wait for **Installation verified**.
-5. Launch **Among Us - Orbit** from your desktop. At the main menu, press **F1**.
-
-The first launch can take longer while Orbit generates support files. Give it time to finish before starting another copy.
+Close the game, extract the entire installer ZIP, and run **Setup.cmd**. Select a numbered game folder. Choose **Install** for a new copy or **Update** for an existing installation. Confirm with **Y**. The first game launch may take longer while support files are generated.
 
 ### How do I choose Steam or Epic?
 
-Setup tries the game folder it saved last time, then Steam, then Epic. If it finds a valid copy, it can skip the folder picker. Use `-GamePath` to choose the copy yourself.
-
-1. Find the folder containing the **Among Us.exe** you want to use. If a suggested folder is empty, see [How do I find my game folder?](#how-do-i-find-my-game-folder).
-2. Close Among Us. Open the extracted **Orbit installer folder** in File Explorer.
-3. Click the address bar, type `cmd`, and press **Enter**.
-4. Run one of the following commands. Replace the path in quotes if your game is elsewhere.
-
-**Epic Games** — example for a game installed under your Windows profile
+Read the store, architecture and full path in the selector. If no entry matches, choose **Browse** and select the correct **Among Us.exe**. From Command Prompt in the extracted folder you can also run this example if the path matches your PC.
 
 ```bat
 Setup.cmd -GamePath "%USERPROFILE%\Epic Games\AmongUs"
 ```
 
-**Steam** — example for the default Steam library
+Each game gets its own store-labeled shortcuts. The short code distinguishes different folders. Older unlabeled shortcuts may still point at a previous copy.
 
-```bat
-Setup.cmd -GamePath "C:\Program Files (x86)\Steam\steamapps\common\Among Us"
-```
+### How do I keep separate profiles or copy my settings?
 
-You can also type `Setup.cmd -GamePath ` with a trailing space, drag **Among Us.exe** into the Command Prompt window, and press **Enter**.
+Choose **Keep independent settings** for a fresh setup or to preserve the destination's current settings. To import once, choose the source game during installation, or select **Copy settings and profiles** later on the destination. Check the direction before confirming.
 
-Setup remembers your choice in `device-install.json`. Choosing a different copy leaves the previous installation in place. If you use Orbit with both copies, keep a separate extracted installer folder for each so their installation records stay separate.
+Setup copies the available Orbit configuration and saved profiles. It backs up matching destination files first. Profiles are replaced as a group, so copying does not merge profile names. Later edits stay local to each game. Launch Orbit on the source once if there are no settings yet.
+
+### What if my Epic launch ID is missing?
+
+Orbit saves your mode first. Choose **Yes** to try opening the game directly, or **No** to launch it from the Epic library yourself. Direct launch may require Epic sign-in. If the game is missing from your library, verify your installation with Epic.
 
 ### How do I find my game folder?
 
@@ -98,7 +87,7 @@ Even with automatic installation off, Orbit may download the ZIP to compare the 
 
 | Message | What to do |
 | --- | --- |
-| **Plugin metadata mismatch** | The release's plugin version or checksum doesn't match. Retry after the maintainer replaces the installer. If you downloaded the original 3.47.39 ZIP, get the revised asset. |
+| **Plugin metadata mismatch** | The release's plugin version or checksum doesn't match. Retry after the maintainer replaces the installer. Download the latest corrected asset. |
 | **Archive hash mismatch** | The download doesn't match GitHub's checksum. Retry once. If it persists, report the release and exact message. |
 | **Installer unavailable** | The release asset or its checksum may still be unavailable. Wait for the upload to finish, then check again. |
 | **Package verification failed** | Download the installer again and extract the entire ZIP into a fresh folder. Avoid merging it with an older installer. |
@@ -106,11 +95,17 @@ Even with automatic installation off, Orbit may download the ZIP to compare the 
 
 ## Removal and support
 
-### How do I uninstall Orbit?
+### Should I update, repair or uninstall?
 
-If you only want to play unmodded, use **Among Us - Vanilla**. For removal, close the game and open the original extracted installer folder containing `install-manifest.json`. Confirm that its `GamePath` points to the right copy of Among Us. Right-click `Uninstall.ps1` and choose **Run with PowerShell**.
+- **Update** replaces the plugin and refreshes shortcuts. Existing users can instead update in Orbit and restart each game copy.
+- **Repair** restores missing or changed bundled loader files on a recognized installation. It can replace customized loader files. Back up custom mods first.
+- **Uninstall** removes Orbit's active DLL and its matching new desktop shortcuts. It leaves BepInEx, other mods and settings in place. If you want BepInEx disabled, select Vanilla before uninstalling and close the game.
 
-The uninstaller moves the recorded loader files and directories into a timestamped `backups` folder. This can include other mods inside `BepInEx`. Back up anything you want to keep first. If the manifest is missing or the script reports a changed file, stop and include the message in a support request.
+Setup keeps file backups in `%LOCALAPPDATA%\OrbitLauncher\backups`, grouped by installation code and time. A backup contains replaced files, not a full game copy.
+
+### Why does setup say it needs write access?
+
+Close the game. If Windows protects the game directory, run the trusted extracted Setup.cmd as administrator. Check the selected game path again before confirming.
 
 ### What should I include in a bug report?
 
