@@ -2,7 +2,9 @@
 
 A custom Among Us mod menu for lobby management, player information, accessibility and interface customization.
 
-## Compatibility
+- Orbit is an independent, unofficial project and is not affiliated with or endorsed by Innersloth. Use it responsibly in private environments with consenting participants. Compatibility may change following Among Us updates.
+
+### Compatibility
 
 - Steam PC
 - Epic Games PC
