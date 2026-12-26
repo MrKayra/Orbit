@@ -8,7 +8,7 @@ Orbit is a BepInEx mod for Among Us on Windows. This FAQ covers the revised **3.
 
 ### Which ZIP should I download?
 
-Choose the asset ending in `-Automatic-Installer.zip` under **Assets** on the [latest release](https://github.com/MrKayra/Orbit/releases/latest). It includes BepInEx and selects the x86 or x64 files automatically. The source archives are for developers.
+Choose the asset ending in `-Automatic-Installer.zip` under **Assets** on the [latest release](https://github.com/MrKayra/Orbit/releases/latest). It includes BepInEx and selects the x86 or x64 files automatically. The source archives are there aswell.
 
 ### How do I install Orbit?
 
