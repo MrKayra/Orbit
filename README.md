@@ -8,6 +8,10 @@ A custom Among Us mod menu for lobby management, player information, accessibili
 - Epic Games PC
 - Windows PC
 
+## Need Help?
+
+Check out the [Frequently Asked Questions](FAQ.md) for installation instructions, troubleshooting, and common questions.
+
 ## Menu
 
 ### Navigation
