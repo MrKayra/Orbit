@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework><DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences><GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><LangVersion>latest</LangVersion><AssemblyName>OrbitMenu</AssemblyName><Version>3.47.40</Version><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GamePath Condition="'$(GamePath)' == ''">C:/Program Files (x86)/Steam/steamapps/common/Among Us</GamePath>
+    <CorePath>$(GamePath)/BepInEx/core</CorePath><InteropPath>$(GamePath)/BepInEx/interop</InteropPath>
+  </PropertyGroup>
+  <ItemGroup><Reference Include="$(CorePath)/*.dll"><Private>false</Private></Reference><Reference Include="$(InteropPath)/*.dll"><Private>false</Private></Reference></ItemGroup>
+  <ItemGroup><Reference Include="$(GamePath)/dotnet/*.dll"><Private>false</Private></Reference></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="../releases/3.47.40/Changes-3.47.40.md" LogicalName="Orbit.ReleaseNotes"/></ItemGroup>
+<ItemGroup><EmbeddedResource Include="../installer/InstallerSupport.ps1" LogicalName="Orbit.InstallerSupport.ps1"/><EmbeddedResource Include="../installer/EpicPreflight.cs" LogicalName="Orbit.EpicPreflight.cs"/><EmbeddedResource Include="../installer/Launch.ps1" LogicalName="Orbit.Launch.ps1"/></ItemGroup>
+</Project>
+
