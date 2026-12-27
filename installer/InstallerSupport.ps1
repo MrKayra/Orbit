@@ -136,8 +136,32 @@ function Find-OrbitSteamGame([string[]]$SteamRoots,[string]$ExpectedHash,[string
     throw 'Among Us was not found in your Steam libraries. Install it through Steam, open Steam once, then run Setup.cmd again.'
 }
 
+# Epic Games Launcher v2 keeps a per-user, append-only installation journal.
+function Get-OrbitEpicV2([string]$Journal=(Join-Path $env:LOCALAPPDATA 'com.epicgames.eglv2\installations.jsonl')) {
+    if(!(Test-Path -LiteralPath $Journal -PathType Leaf)){return}
+    $latest=@{}
+    foreach($line in Get-Content -LiteralPath $Journal -Encoding UTF8 -ErrorAction SilentlyContinue){
+        try {
+            $row=ConvertFrom-Json -InputObject $line -ErrorAction Stop
+            if(!$row.dir -or $row.launchExecutable -ine 'Among Us.exe'){continue}
+            $folder=[IO.Path]::GetFullPath($row.dir).TrimEnd('\')
+            $latest[$folder]=$row
+        }catch{continue}
+    }
+    foreach($folder in $latest.Keys){
+        $row=$latest[$folder]
+        if($row.complete -ne $true -or !(Test-Path -LiteralPath (Join-Path $folder 'Among Us.exe') -PathType Leaf)){continue}
+        $id=$row.namespace+':'+$row.itemId+':'+$row.artifactId
+        if($id -match '^[a-zA-Z0-9_.-]+:[a-zA-Z0-9_.-]+:[a-zA-Z0-9_.-]+$'){
+            [pscustomobject]@{Folder=$folder;Id=$id}
+        }
+    }
+}
 function Get-OrbitEpicGames([string]$DataRoot=(Join-Path $env:ProgramData 'Epic')) {
     $candidates=[Collections.Generic.List[string]]::new()
+    if($DataRoot -eq (Join-Path $env:ProgramData 'Epic')){
+        foreach($game in Get-OrbitEpicV2){$candidates.Add($game.Folder)}
+    }
     $installed=Join-Path $DataRoot 'UnrealEngineLauncher\LauncherInstalled.dat'
     if(Test-Path -LiteralPath $installed -PathType Leaf){
         try {foreach($entry in ((Get-Content -LiteralPath $installed -Raw | ConvertFrom-Json).InstallationList)){if($entry.InstallLocation){$candidates.Add([string]$entry.InstallLocation)}}}catch{}
@@ -225,6 +249,11 @@ function Get-OrbitLaunchUri([string]$Root,[string]$Store,[string]$EpicDataRoot=(
     if($Store -eq 'Standalone'){return (Join-Path $Root 'Among Us.exe')}
     if($Store -eq 'Steam'){return 'steam://rungameid/945360'}
     $full=[IO.Path]::GetFullPath($Root).TrimEnd('\')
+    if($EpicDataRoot -eq (Join-Path $env:ProgramData 'Epic')){
+        foreach($game in Get-OrbitEpicV2){
+            if($game.Folder -eq $full){return 'com.epicgames.launcher://apps/'+$game.Id+'?action=launch'}
+        }
+    }
     $manifestRoot=Join-Path $EpicDataRoot 'EpicGamesLauncher\Data\Manifests'
     if(Test-Path -LiteralPath $manifestRoot){
         foreach($file in @(Get-ChildItem -LiteralPath $manifestRoot -Filter '*.item' -File | Sort-Object Name)){

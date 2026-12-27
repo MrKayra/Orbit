@@ -7,7 +7,24 @@
 
 Orbit is a Windows mod for Among Us with a customizable menu, camera controls, lobby tools, accessibility settings and saved profiles.
 
+## Preview
+
+![Orbit cycling through Display, Players and Settings](assets/demo.gif)
+
+<details>
+<summary>View all four screenshots</summary>
+
+| Display | Players |
+| --- | --- |
+| ![Camera and lighting controls](assets/menu.jpg) | ![Player and role controls](assets/players.jpg) |
+| **Appearance** | **Updates** |
+| ![Appearance settings](assets/settings.jpg) | ![Update window](assets/updates.jpg) |
+
+</details>
+
 ## Start here
+
+[Watch the 30-second Windows installation guide](https://github.com/MrKayra/Orbit/blob/main/assets/install.mp4) · [Download MP4](https://raw.githubusercontent.com/MrKayra/Orbit/main/assets/install.mp4)
 
 1. Close Among Us. Under **Assets**, download the ZIP ending in `-Automatic-Installer.zip` and extract it.
 2. Run **Setup.cmd** and pick your game by store and folder. Choose **Browse** if your copy is missing.
@@ -24,7 +41,7 @@ Orbit is a Windows mod for Among Us with a customizable menu, camera controls, l
 | Epic Games on Windows | Use the Epic shortcut. If launch records are missing, choose direct launch or open your Epic library after saving the mode. |
 | Other Windows folders | Select `Among Us.exe` manually. Store services and game API compatibility can vary. |
 
-Setup selects x86 or x64 from the executable. Live gameplay and Epic sign-in remain unverified. Game updates can affect compatibility.
+Setup selects x86 or x64 from the executable. Epic Games Launcher v2 was tested through the main menu. Multiplayer remains unverified. Game updates can affect compatibility.
 
 ## Feature guide
 

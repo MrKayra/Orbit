@@ -32,6 +32,8 @@ Setup copies the available Orbit configuration and saved profiles. It backs up m
 
 ### What if my Epic launch ID is missing?
 
+Update Orbit and restart your game. The revised 3.47.40 launcher checks both the legacy Epic manifests and the newer Epic Games Launcher v2 installation records for your Windows account.
+
 Orbit saves your mode first. Choose **Yes** to try opening the game directly, or **No** to launch it from the Epic library yourself. Direct launch may require Epic sign-in. If the game is missing from your library, verify your installation with Epic.
 
 ### How do I find my game folder?

@@ -9,7 +9,7 @@ dest=v/'dist'/'Orbit-3.47.40-Automatic-Installer.zip'
 dll=(v/'source-files/bin/Release/net8.0/OrbitMenu.dll').read_bytes()
 def sha(b):return hashlib.sha256(b).hexdigest().upper()
 m=json.loads((p/'Package.json').read_bytes())
-m.update(Version='3.47.40',PluginVersion='3.47.40',InstallerRevision=2,PluginSHA256=sha(dll),Files=[])
+m.update(Version='3.47.40',PluginVersion='3.47.40',InstallerRevision=3,PluginSHA256=sha(dll),Files=[])
 data={f.name:f.read_bytes() for f in s.iterdir() if f.is_file()}
 release=v/'releases'/'3.47.40'
 for f in [*(v/'licenses').glob('*-LICENSE.txt'), release/'Changes-3.47.40.md', release/'Quick-Guide-3.47.40.md', v/'docs'/'THIRD-PARTY.md']:

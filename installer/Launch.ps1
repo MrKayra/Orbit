@@ -71,7 +71,7 @@ if($Mode -ne 'Choose') {
 [Windows.Forms.Application]::EnableVisualStyles()
 $form=[Windows.Forms.Form]::new()
 $form.Text='Orbit | '+(Get-OrbitStore $GamePath)+' | '+$GamePath
-$form.ClientSize=[Drawing.Size]::new(540,290)
+$form.ClientSize=[Drawing.Size]::new(540,235)
 $form.StartPosition='CenterScreen'
 $form.FormBorderStyle='FixedDialog'
 $form.MaximizeBox=$false
@@ -107,11 +107,5 @@ foreach($choice in @('Orbit','Vanilla')) {
  })
  $form.Controls.Add($button)
 }
-$note=[Windows.Forms.Label]::new()
-$note.Text='Vanilla disables BepInEx. Your Orbit settings stay saved.'
-$note.Location=[Drawing.Point]::new(31,233)
-$note.Size=[Drawing.Size]::new(478,32)
-$note.ForeColor=$description.ForeColor
-$form.Controls.Add($note)
 [void]$form.ShowDialog()
 $form.Dispose()
