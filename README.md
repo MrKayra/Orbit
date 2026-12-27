@@ -365,18 +365,16 @@ Expand a section to see the controls. Some options require a particular role, ga
 ## Project
 
 <details>
-<summary>Build, test and package Orbit</summary>
+<summary>Build and package Orbit</summary>
 
 
 Use Windows, the .NET 8 SDK and a local Among Us installation with BepInEx IL2CPP. Launch once to generate interop assemblies. From the repository root, replace the example game folder below.
 
 ```powershell
-dotnet build source/OrbitMenu.csproj -c Release -p:GamePath="D:\Games\Among Us"
-dotnet run --project tests/alerts -c Release
-dotnet run --project tests/updater -c Release -- "D:\Previous\OrbitMenu.dll" "D:\Releases\Orbit-3.47.40-Automatic-Installer.zip"
+dotnet build source-files/OrbitMenu.csproj -c Release -p:GamePath="D:\Games\Among Us"
 ```
 
-The updater tests use temporary files and simulated release responses. The installer scripts live under `installer/`. They require the packaged loader payloads and generated Package.json.
+The installer scripts live under `installer/`. They require the packaged loader payloads and generated Package.json.
 
 ### Package the installer
 
