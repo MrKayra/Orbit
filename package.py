@@ -6,7 +6,7 @@ s=v/'installer'
 p=Path(sys.argv[1])
 (v/'dist').mkdir(exist_ok=True)
 dest=v/'dist'/'Orbit-3.47.40-Automatic-Installer.zip'
-dll=(v/'source/bin/Release/net8.0/OrbitMenu.dll').read_bytes()
+dll=(v/'source-files/bin/Release/net8.0/OrbitMenu.dll').read_bytes()
 def sha(b):return hashlib.sha256(b).hexdigest().upper()
 m=json.loads((p/'Package.json').read_bytes())
 m.update(Version='3.47.40',PluginVersion='3.47.40',InstallerRevision=2,PluginSHA256=sha(dll),Files=[])
